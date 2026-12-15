@@ -16,12 +16,15 @@ const (
 	dataPartsCount = 2
 )
 
+// DaySteps содержит данные о дневной прогулке и персональные данные пользователя.
 type DaySteps struct {
 	Steps    int
 	Duration time.Duration
 	personaldata.Personal
 }
 
+// Parse разбирает строку формата "339,0h25m" и записывает данные в DaySteps.
+// Возвращает ошибку, если формат строки, количество шагов или продолжительность некорректны.
 func (ds *DaySteps) Parse(datastring string) (err error) {
 	parts := strings.Split(datastring, dataSeparator)
 	if len(parts) != dataPartsCount {
@@ -50,6 +53,9 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	return nil
 }
 
+// ActionInfo возвращает строку с информацией о прогулке: количеством шагов,
+// дистанцией и сожженными калориями.
+// При ошибке расчета калорий возвращает пустую строку и ошибку.
 func (ds DaySteps) ActionInfo() (string, error) {
 	distance := spentenergy.Distance(ds.Steps, ds.Height)
 

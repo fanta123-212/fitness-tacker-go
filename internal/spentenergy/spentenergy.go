@@ -29,6 +29,8 @@ func validate(steps int, weight, height float64, duration time.Duration) error {
 	return nil
 }
 
+// WalkingSpentCalories возвращает количество калорий, потраченных при ходьбе.
+// При некорректных входных параметрах возвращает 0 и ошибку.
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	calories, err := RunningSpentCalories(steps, weight, height, duration)
 	if err != nil {
@@ -37,6 +39,8 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 	return calories * walkingCaloriesCoefficient, nil
 }
 
+// RunningSpentCalories возвращает количество калорий, потраченных при беге.
+// При некорректных входных параметрах возвращает 0 и ошибку.
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	if err := validate(steps, weight, height, duration); err != nil {
 		return 0, err
@@ -45,6 +49,8 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 	return (weight * meanSpeed * duration.Minutes()) / minInH, nil
 }
 
+// MeanSpeed возвращает среднюю скорость в км/ч.
+// Если шаги или продолжительность не положительные, возвращает 0.
 func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
 	if steps <= 0 || duration <= 0 {
 		return 0
@@ -52,6 +58,7 @@ func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
 	return Distance(steps, height) / duration.Hours()
 }
 
+// Distance возвращает дистанцию в километрах по количеству шагов и росту в метрах.
 func Distance(steps int, height float64) float64 {
 	stepLength := height * stepLengthCoefficient
 	return float64(steps) * stepLength / mInKm
