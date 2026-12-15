@@ -14,6 +14,9 @@ import (
 const (
 	trainingRunning = "Бег"
 	trainingWalking = "Ходьба"
+
+	dataSeparator  = ","
+	dataPartsCount = 3
 )
 
 type Training struct {
@@ -24,8 +27,8 @@ type Training struct {
 }
 
 func (t *Training) Parse(datastring string) (err error) {
-	parts := strings.Split(datastring, ",")
-	if len(parts) != 3 {
+	parts := strings.Split(datastring, dataSeparator)
+	if len(parts) != dataPartsCount {
 		return fmt.Errorf("invalid data format: %q", datastring)
 	}
 
